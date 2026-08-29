@@ -3,7 +3,8 @@
     LineageOS local manifest for the Infinix GT 30 Pro (X6873)
     MediaTek MT6897 / Dimensity 8350 Ultimate
 
-    Place at .repo/local_manifests/X6873.xml in a lineage-23.2 checkout.
+    Target: lineage-24.0 (latest LineageOS)
+    Place at .repo/local_manifests/X6873.xml
 -->
 <manifest>
 
@@ -11,30 +12,35 @@
   <project name="kaminarich/android_device_infinix_X6873"
            path="device/infinix/X6873"
            remote="github"
-           revision="lineage-23.2" />
+           revision="lineage-24.0" />
 
   <project name="kaminarich/android_vendor_infinix_X6873"
            path="vendor/infinix/X6873"
            remote="github"
-           revision="lineage-23.2" />
+           revision="lineage-24.0" />
 
+  <!-- Prebuilt GKI kernel, DTB and modules.
+       This MUST be mounted on the device side. LineageOS derives
+       TARGET_AUTO_KDIR from the device path by replacing the leading "device"
+       with "kernel", so a checkout at kernel/infinix/X6873 would be treated as
+       kernel *source* and the build would abort with "NO KERNEL CONFIG". -->
   <project name="kaminarich/android_kernel_infinix_X6873"
-           path="kernel/infinix/X6873"
+           path="device/infinix/X6873-kernel"
            remote="github"
-           revision="lineage-23.2" />
+           revision="lineage-24.0" />
 
   <!-- MediaTek commons, required by the device tree:
        BoardConfig.mk includes device/mediatek/sepolicy_vndr/SEPolicy.mk and
-       references hardware/mediatek/vintf/mediatek_framework_compatibility_matrix.xml,
-       and device.mk pulls the MediaTek health HAL and create_pl_dev. -->
+       references hardware/mediatek/vintf/mediatek_framework_compatibility_matrix.xml;
+       device.mk pulls the MediaTek health HAL and create_pl_dev. -->
   <project name="LineageOS/android_device_mediatek_sepolicy_vndr"
            path="device/mediatek/sepolicy_vndr"
            remote="github"
-           revision="lineage-23.2" />
+           revision="lineage-24.0" />
 
   <project name="LineageOS/android_hardware_mediatek"
            path="hardware/mediatek"
            remote="github"
-           revision="lineage-23.2" />
+           revision="lineage-24.0" />
 
 </manifest>
